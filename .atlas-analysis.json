@@ -1,0 +1,78 @@
+{
+  "projectType": "general",
+  "projectName": "Markdown Preview",
+  "projectDescription": "A fast, native macOS app for reading Markdown files with rich rendering support including Mermaid diagrams, LaTeX math, and a system-wide Quick Look extension.",
+  "theme": "willow",
+  "primaryColor": "#847c7c",
+  "lightColor": "#535352",
+  "darkColor": "#eaeaea",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/rendering",
+              "features/diagrams-and-math",
+              "features/document-outline",
+              "features/quick-look",
+              "features/open-with"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/default-handler",
+              "configuration/local-assets",
+              "configuration/supported-files"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/building-from-source",
+              "contributing/releasing",
+              "contributing/changelog"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Native WKWebView rendering via swift-markdown (cmark-gfm)",
+    "Mermaid diagram rendering (bundled, works offline)",
+    "LaTeX math via bundled KaTeX with copy-tex support",
+    "Document outline sidebar (table of contents)",
+    "Inspector panel with file metadata and YAML frontmatter",
+    "In-document search (⌘F / ⌘G / ⌘⇧G)",
+    "Open With menu filtered to real Markdown editors",
+    "Share/Copy that sends raw Markdown source",
+    "Quick Look extension for system-wide .md previews",
+    "Auto-updates via Sparkle",
+    "Homebrew Cask install support",
+    "Live file-watching (reloads on save)"
+  ],
+  "publicApiSurface": [
+    "brew install --cask pluk-inc/tap/markdown-preview",
+    "MarkdownHTML.render(markdown:allowsScroll:assetBaseHref:) -> RenderedHTML",
+    "MarkdownHTML.makeHTML(from:allowsScroll:assetBaseHref:) -> String",
+    "MarkdownFrontmatter.split(_:) -> SplitResult",
+    "MarkdownFrontmatter.parse(_:) -> [FrontmatterEntry]",
+    "SandboxAccessManager.shared.requestAccess(forParentOf:) -> URL?",
+    "SandboxAccessManager.shared.currentAccessURL(forParentOf:) -> URL?",
+    "MarkdownAssetScanner.hasRelativeLocalRefs(_:) -> Bool",
+    "scripts/release.sh [--version X.Y.Z] [--beta] [--draft] [--skip-github]",
+    "scripts/rollback-release.sh [--latest | version] [--delete] [--keep-github] [--yes]"
+  ]
+}

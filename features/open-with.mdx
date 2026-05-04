@@ -1,0 +1,45 @@
+---
+title: "Open Markdown files in your editor from Markdown Preview"
+description: "The Open With toolbar button switches from Markdown Preview to your preferred editor. Remembers your choice and filters to real Markdown editors."
+---
+
+Markdown Preview is a reader, not an editor. The **Open With** toolbar item gives you a one-click path from the preview back to your preferred text editor without hunting for the file in Finder. It sits in the centre of the toolbar and updates to show the name and icon of your chosen editor once you have selected one.
+
+## Using Open With
+
+- **Click the button** to open the current file in your default editor immediately. If no default has been set, Markdown Preview picks the highest-priority editor it finds installed (see [Supported editors](#supported-editors) below).
+- **Click the dropdown arrow** on the right side of the button to see a list of all detected editors. Choose one to open the file in that editor and set it as your new default.
+- The list is rebuilt each time you open a new file, so editors you install after launching the app appear automatically.
+- **Your choice is remembered** across sessions. Markdown Preview stores the bundle identifier and path of the selected editor in user defaults and restores it the next time you launch.
+
+<Note>
+  Once you have picked a default editor, the toolbar button displays that editor's name and icon. For example, if you choose VS Code, the button reads "Open in Visual Studio Code" and shows the VS Code icon.
+</Note>
+
+## Supported editors
+
+Markdown Preview recognises and prioritises the following editors, in order:
+
+1. Visual Studio Code
+2. Cursor
+3. Zed
+4. Sublime Text 4
+5. Sublime Text 3
+6. BBEdit
+7. Nova
+8. CotEditor
+9. TextEdit
+10. Xcode
+11. TextMate
+12. MacVim
+
+Any other editor that declares itself as a handler for Markdown files also appears in the list, after the prioritised editors above.
+
+## How editors are detected
+
+Markdown Preview asks Launch Services for every app registered to open the current file. It then filters that list to apps that genuinely edit Markdown, using the following rules:
+
+- Apps with a `CFBundleDocumentTypes` entry that includes a Markdown UTI (`net.daringfireball.markdown`) or extension (`md`, `markdown`, `mdown`) and sets `CFBundleTypeRole` to `Editor` are included.
+- Apps that declare only pure plain-text UTIs (`public.plain-text`, `public.utf8-plain-text`, etc.) are included **unless** their handler rank is `Alternate` — this filters out database and spreadsheet apps (such as Postico or Numbers) that register plain-text support for import purposes rather than editing.
+- Apps whose document type entry sets `CFBundleTypeRole` to `Viewer` or `QLGenerator` are excluded — they can display Markdown but cannot edit it.
+- Markdown Preview itself is always excluded from the list.

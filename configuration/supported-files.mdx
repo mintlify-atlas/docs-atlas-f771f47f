@@ -1,0 +1,41 @@
+---
+title: "Markdown file types and extensions supported by the app"
+description: "Markdown Preview opens .md, .markdown, .mdown, .txt, .mkd, .mkdn, .mdwn, .mdtxt, .mdtext, and .rmd files. It claims all standard Markdown UTIs."
+---
+
+Markdown Preview opens ten file extensions out of the box: `.md`, `.markdown`, `.mdown`, `.txt`, `.mkd`, `.mkdn`, `.mdwn`, `.mdtxt`, `.mdtext`, and `.rmd`. All of them render using the same CommonMark pipeline. The app registers UTI claims for each extension so Finder, Quick Look, Spotlight, and Launch Services all recognise these files as Markdown documents that Markdown Preview can handle.
+
+## File extensions
+
+| Extension | Opens in app | Quick Look | Notes |
+|-----------|:---:|:---:|-------|
+| `.md` | Yes | Yes | Primary format |
+| `.markdown` | Yes | Yes | |
+| `.mdown` | Yes | Yes | |
+| `.txt` | Yes | Yes | Plain text, rendered as Markdown |
+| `.mkd` | Yes | Yes | |
+| `.mkdn` | Yes | Yes | |
+| `.mdwn` | Yes | Yes | |
+| `.mdtxt` | Yes | Yes | |
+| `.mdtext` | Yes | Yes | |
+| `.rmd` | Yes | Yes | R Markdown |
+
+<Note>
+`.txt` files are rendered as Markdown, not as plain text. Every `.txt` file you open in Markdown Preview is passed through the full CommonMark pipeline — headings, lists, code blocks, and all other Markdown syntax are rendered, not displayed verbatim.
+</Note>
+
+## UTI details
+
+The macOS Uniform Type Identifier system is how the OS maps file extensions to apps. Markdown Preview makes the following UTI claims:
+
+**Primary UTI — `net.daringfireball.markdown`**
+The canonical Markdown UTI, covering `.md` and `.markdown`. Markdown Preview imports and re-declares several community variants of this UTI (`public.markdown`, `net.ia.markdown`, `com.unknown.md`) to handle files that were tagged by another app using a non-canonical identifier. The handler rank for this UTI is `Owner`, the highest available, so Launch Services prefers Markdown Preview over apps that claim the same UTI at a lower rank.
+
+**App-private exported UTIs — `doc.md-preview.*`**
+The long-tail extensions (`.mdown`, `.mkd`, `.mkdn`, `.mdwn`, `.mdtxt`, `.mdtext`) each have a dedicated UTI in the `doc.md-preview.*` namespace: `doc.md-preview.mdown`, `doc.md-preview.mkd`, `doc.md-preview.mkdn`, `doc.md-preview.mdwn`, `doc.md-preview.mdtxt`, and `doc.md-preview.mdtext`. Each one is declared as an exported type that conforms to `net.daringfireball.markdown`. Because no other app declares UTIs in the `doc.md-preview` namespace, Launch Services has no competing candidate for these extensions and opens them in Markdown Preview without requiring user intervention.
+
+## Opening unsupported files
+
+The open panel (**File → Open**, or `⌘O`) filters its display to the supported extensions listed above. If you have a Markdown-formatted file saved with a different extension, you can open it by typing its full path directly into the open panel's filename field (press `/` or `~` to trigger path entry), then clicking **Open**.
+
+The file opens and renders as Markdown regardless of its extension.

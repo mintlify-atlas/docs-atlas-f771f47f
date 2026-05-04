@@ -1,0 +1,45 @@
+---
+title: "Preview Markdown files with Quick Look — no app required"
+description: "The Markdown Preview Quick Look extension lets you preview .md files in Finder, Spotlight, and Mail using the spacebar — no app window needed."
+---
+
+Markdown Preview ships with a Quick Look extension that plugs into macOS system-wide file preview. When the extension is active, you can preview any `.md` file using the spacebar without opening the app at all — the rendered preview appears inline, directly in Finder, Spotlight, or Mail.
+
+## How to use Quick Look
+
+<Steps>
+  <Step title="Select a Markdown file in Finder">
+    Click once on any `.md`, `.markdown`, or `.mdown` file to select it. You do not need to open it.
+  </Step>
+  <Step title="Press Space">
+    Press the **Space** bar. macOS invokes the Quick Look extension and displays the rendered Markdown preview in a floating panel.
+  </Step>
+  <Step title="The rendered preview appears">
+    The document renders using the same pipeline as the main app — headings, tables, code blocks, Mermaid diagrams, and math equations all display correctly. Scroll through the preview using your trackpad or scroll wheel.
+  </Step>
+</Steps>
+
+<Tip>
+  To open the file in the main Markdown Preview window, press **Enter** while the Quick Look panel is open, or click **Open with Markdown Preview** in the panel toolbar.
+</Tip>
+
+## Where Quick Look works
+
+The extension integrates with every macOS context that supports Quick Look:
+
+- **Finder** — select a file and press Space, or use the column/gallery view preview pane
+- **Spotlight** — select a Markdown result in Spotlight search results and press Space
+- **Mail** — preview `.md` attachments inline without downloading and opening them
+
+## What renders in Quick Look
+
+The Quick Look extension uses the same `MarkdownHTML` rendering pipeline as the main app:
+
+- Paragraphs, headings, lists, blockquotes, tables, and code blocks via swift-markdown (cmark-gfm)
+- Mermaid diagrams from fenced `mermaid` code blocks, using the bundled renderer
+- LaTeX math via the bundled KaTeX, for inline `$…$`, display `$$…$$`, and fenced `math` blocks
+- YAML frontmatter stripped — it does not appear in the rendered output
+
+## Scrolling
+
+The Quick Look preview enables scrolling, so you can read through documents longer than the panel height. The main app window manages scrolling through the window itself and hides the system scrollbar; the Quick Look extension re-enables overflow scrolling so the standard scroll behaviour works as expected inside the panel.

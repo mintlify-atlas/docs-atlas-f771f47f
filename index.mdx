@@ -1,133 +1,74 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "Markdown Preview: fast, native macOS Markdown viewer"
+description: "Markdown Preview is a fast, native macOS app for reading .md files with Mermaid diagrams, LaTeX math, document outline, and system-wide Quick Look."
 ---
 
-## Setting up
+Markdown Preview is a lightweight, native macOS app that opens `.md` files instantly — no Electron, no browser tab. Drop a Markdown file on the icon, set it as your default handler, or press spacebar in Finder for a polished Quick Look preview. Rendering is powered by [swift-markdown](https://github.com/swiftlang/swift-markdown) (cmark-gfm), with full support for Mermaid diagrams, LaTeX math, tables, task lists, and YAML frontmatter.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install via Homebrew Cask or download the signed DMG from GitHub Releases.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Open your first Markdown file and explore core features in under a minute.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Rendering" icon="file-lines" href="/features/rendering">
+    Learn how Markdown Preview converts .md files to a clean, styled HTML view.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Diagrams & Math" icon="diagram-project" href="/features/diagrams-and-math">
+    Render Mermaid diagrams and LaTeX equations — both bundled, fully offline.
   </Card>
-</Columns>
+  <Card title="Quick Look" icon="magnifying-glass" href="/features/quick-look">
+    Preview any .md file from Finder, Spotlight, or Mail without opening the app.
+  </Card>
+  <Card title="Open With" icon="pen-to-square" href="/features/open-with">
+    Switch to your editor of choice directly from the Markdown Preview toolbar.
+  </Card>
+</CardGroup>
 
-## Create beautiful pages
+## What's inside
 
-Everything you need to create world-class documentation.
+<CardGroup cols={3}>
+  <Card title="Document outline" icon="list" href="/features/document-outline">
+    Sidebar TOC that mirrors headings — click to jump.
+  </Card>
+  <Card title="In-document search" icon="magnifying-glass" href="/quickstart">
+    Full ⌘F / ⌘G search with match highlighting.
+  </Card>
+  <Card title="Inspector panel" icon="circle-info" href="/features/rendering">
+    Word counts, file stats, and YAML frontmatter at a glance.
+  </Card>
+  <Card title="Local images" icon="image" href="/configuration/local-assets">
+    Relative image and link support via sandbox-safe folder access.
+  </Card>
+  <Card title="Default handler" icon="star" href="/configuration/default-handler">
+    Register as the default .md opener on first launch.
+  </Card>
+  <Card title="Auto-updates" icon="rotate" href="/installation">
+    Sparkle keeps the app up to date automatically.
+  </Card>
+</CardGroup>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Get started in seconds
 
-## Make your content agent ready
+<Steps>
+  <Step title="Install Markdown Preview">
+    ```bash
+    brew install --cask pluk-inc/tap/markdown-preview
+    ```
+    Or download the signed DMG from [GitHub Releases](https://github.com/pluk-inc/md-preview/releases).
+  </Step>
+  <Step title="Open a Markdown file">
+    Double-click any `.md` file, drag it onto the app icon, or use **File → Open** from within the app. Markdown Preview will offer to become your default `.md` handler on first launch.
+  </Step>
+  <Step title="Explore the toolbar">
+    Use **Open With** to jump straight to your editor, toggle the **Inspector** for file metadata, or press **⌘F** to search within the document.
+  </Step>
+  <Step title="Enable Quick Look (optional)">
+    Once installed, press **Space** on any `.md` file in Finder for an instant inline preview — no app window required.
+  </Step>
+</Steps>
 
-Make your docs work for humans and AI agents alike.
-
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
-  </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
-  </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
-  </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  Markdown Preview requires **macOS 15 (Sequoia) or later** and runs on both Apple Silicon and Intel Macs.
+</Note>

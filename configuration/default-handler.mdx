@@ -1,0 +1,44 @@
+---
+title: "Set Markdown Preview as the default app for .md files"
+description: "Configure Markdown Preview as the default handler for .md and other Markdown file types. Offered on first launch, or set manually in System Settings."
+---
+
+The default handler is the app macOS opens automatically when you double-click a file or follow a file URL. Setting Markdown Preview as the default handler for `.md` files means any Markdown file you open from Finder, Spotlight, or the Dock opens directly in the preview — no right-clicking required.
+
+## First launch prompt
+
+The first time you open any Markdown file in Markdown Preview, the app checks whether it is already the default handler for the `net.daringfireball.markdown` UTI. If it is not, it silently registers itself using `NSWorkspace.setDefaultApplication(_:toOpen:)`. This happens exactly once: a flag is written to `UserDefaults` so the offer is never repeated, even if you later change the default to another app.
+
+If Markdown Preview is already the default when you first launch it — for example, because macOS assigned it automatically after install — the flag is set without any change to the system handler.
+
+## Setting manually
+
+If you want to switch the default handler after first launch, macOS lets you change it from the Get Info panel for any file of that type.
+
+<Steps>
+  <Step title="Find a .md file in Finder">
+    Locate any `.md` file in Finder. You can use Spotlight (`⌘Space`) and search for a `.md` file if you do not have one visible.
+  </Step>
+  <Step title="Open Get Info">
+    Right-click (or Control-click) the file and choose **Get Info**, or select it and press `⌘I`.
+  </Step>
+  <Step title="Expand Open With">
+    In the Get Info window, click the **Open With** disclosure triangle to expand the section. The currently selected app is shown in the dropdown.
+  </Step>
+  <Step title="Select Markdown Preview">
+    Click the dropdown and choose **Markdown Preview** from the list.
+  </Step>
+  <Step title="Apply to all files of this type">
+    Click **Change All…** and confirm the sheet that appears. macOS updates the default handler for every file that shares this type — not just the selected file.
+  </Step>
+</Steps>
+
+<Tip>
+To switch back to a different app — such as VS Code or another editor — repeat the same steps and select the app you prefer in the **Open With** dropdown before clicking **Change All…**.
+</Tip>
+
+## Handler priority
+
+Markdown Preview declares `LSHandlerRank = Owner` for the `net.daringfireball.markdown` UTI in its `Info.plist`. The `Owner` rank is the highest rank available and tells Launch Services to prefer Markdown Preview over any other app that claims the same UTI with a lower rank such as `Default` or `Alternate`.
+
+For the less common extensions — `.mdown`, `.mkd`, `.mkdn`, `.mdwn`, `.mdtxt`, and `.mdtext` — Markdown Preview exports app-private UTIs in the `doc.md-preview.*` namespace, each conforming to `net.daringfireball.markdown`. Because no other app declares UTIs in that namespace, Launch Services has no competing candidate for those file types and opens them in Markdown Preview without any user intervention.

@@ -1,0 +1,83 @@
+---
+title: "Build Markdown Preview from source with Xcode and SPM"
+description: "Clone the repository, open the Xcode project, and build the md-preview scheme. Swift Package Manager resolves Sparkle and swift-markdown automatically."
+---
+
+Markdown Preview is a native macOS app built with AppKit and WKWebView. The Xcode project is self-contained: all dependencies are declared as Swift packages and resolved automatically on first build, so you can go from a fresh clone to a running app in a few minutes.
+
+## Prerequisites
+
+Before you build, make sure you have the following installed:
+
+- **macOS 15 or later** — the app targets macOS 15 (Sequoia) as its minimum deployment target.
+- **Xcode** — a recent version with Swift 6.0 support.
+- **Git** — to clone the repository.
+
+## Build steps
+
+<Steps>
+  <Step title="Clone the repository">
+    Clone the repo and enter the project directory:
+
+    ```bash
+    git clone git@github.com:pluk-inc/md-preview.app.git && cd md-preview.app
+    ```
+  </Step>
+  <Step title="Open the Xcode project">
+    Open the project in Xcode:
+
+    ```bash
+    open md-preview.xcodeproj
+    ```
+  </Step>
+  <Step title="Let Xcode resolve Swift packages">
+    On the first build, Xcode contacts the Swift Package Index to fetch [Sparkle](https://github.com/sparkle-project/Sparkle) and [swift-markdown](https://github.com/swiftlang/swift-markdown). This happens automatically — wait for the package resolution indicator in the status bar to finish before building.
+  </Step>
+  <Step title="Select the scheme and run">
+    In the scheme selector at the top of the Xcode toolbar, choose **md-preview**. Press **⌘R** (or click **Run**) to build and launch the app.
+  </Step>
+</Steps>
+
+<Note>
+  If package resolution fails or you prefer to resolve dependencies ahead of time, run:
+
+  ```bash
+  xcodebuild -resolvePackageDependencies -project md-preview.xcodeproj
+  ```
+</Note>
+
+## Build from command line
+
+You can also build without opening Xcode:
+
+```bash
+xcodebuild -project md-preview.xcodeproj -scheme md-preview -configuration Debug build
+```
+
+## Project layout
+
+| Path | Description |
+|------|-------------|
+| `md-preview/` | Main app target (AppKit, WKWebView) |
+| `quick-look/` | Quick Look extension (`.appex`) |
+| `scripts/` | Release and rollback automation |
+| `Version.xcconfig` | Marketing and build version — single source of truth for all targets |
+| `appcast.xml` | Sparkle update feed |
+
+## Swift packages
+
+The project depends on two Swift packages, both resolved automatically by SPM:
+
+- **[Sparkle 2.x](https://github.com/sparkle-project/Sparkle)** — provides the in-app auto-update UI and the XPC services that handle downloading and installing updates while keeping the app sandboxed.
+- **[swift-markdown](https://github.com/swiftlang/swift-markdown)** — Apple's CommonMark and GitHub-Flavored Markdown parser, backed by `cmark-gfm`. The app uses it to convert Markdown source to an HTML tree before rendering in `WKWebView`.
+
+## Contributing guidelines
+
+Pull requests are welcome. To keep the review process smooth, please follow these conventions:
+
+- **Fork and branch from `main`.** Create a descriptive branch name for your change.
+- **One logical change per PR.** Avoid bundling unrelated fixes or features together.
+- **Manual smoke test required.** There is no automated UI test suite, so verify your change end-to-end by running the app and exercising the affected code path.
+- **Match the existing Swift style.** No formatter is enforced — mirror the style of the code around your change.
+
+For larger changes, open an issue first to discuss the approach before investing time in an implementation.

@@ -1,0 +1,31 @@
+---
+title: "Navigate documents with the Markdown Preview outline sidebar"
+description: "The document outline sidebar mirrors your Markdown headings as a clickable table of contents, letting you jump to any section with a single click."
+---
+
+The document outline sidebar gives you a live, clickable table of contents built from the headings in your Markdown file. Rather than scrolling manually through a long document, you can click any entry in the sidebar to jump straight to that section.
+
+## How it works
+
+When Markdown Preview loads a file, it parses all ATX headings (lines beginning with `#` through `######`) and builds a nested tree reflecting their hierarchy. H1 through H6 are all included. The sidebar displays this tree as an expandable outline — child headings appear indented beneath their parent.
+
+Clicking a heading in the sidebar scrolls that heading into view in the preview, positioning it just below the toolbar. The click handler maps each sidebar entry to a stable `id` attribute injected into the rendered HTML (`md-heading-0`, `md-heading-1`, and so on), so the scroll target is always the exact heading element.
+
+Inline Markdown formatting is stripped from heading titles in the outline: links display as their label text, and emphasis, bold, code, and strikethrough markers are removed, leaving clean, readable entries.
+
+<Note>
+  The outline updates automatically each time the file reloads. If you add, rename, or reorder headings in your editor, save the file and the sidebar reflects the changes immediately.
+</Note>
+
+## Toggling the sidebar
+
+Use any of the following to show or hide the document outline:
+
+- Click the **sidebar toggle** button in the toolbar (leftmost toolbar item)
+- Choose **View → Show Sidebar** or **View → Hide Sidebar** from the menu bar
+
+The sidebar width is resizable; drag the divider between the sidebar and the preview to adjust it.
+
+## Fullscreen mode
+
+The sidebar works correctly in fullscreen. The filename label at the top of the sidebar stays anchored to the safe-area top edge, so it remains visible and properly positioned even when the window fills the screen.

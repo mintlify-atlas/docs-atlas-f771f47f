@@ -1,0 +1,105 @@
+---
+title: "Render Mermaid diagrams and LaTeX math in Markdown Preview"
+description: "Render Mermaid flowcharts and LaTeX equations inline in Markdown Preview. Both renderers are bundled in the app — no internet connection required."
+---
+
+Markdown Preview bundles both the Mermaid diagram renderer and the KaTeX math typesetter directly inside the app. Neither renderer makes network requests, so diagrams and equations display correctly whether you are online or offline, and without any CDN latency.
+
+<Tabs>
+  <Tab title="Mermaid diagrams">
+    ## Mermaid diagrams
+
+    ### How to use
+
+    Wrap your diagram definition in a fenced code block with the `mermaid` language tag:
+
+    ````markdown
+    ```mermaid
+    flowchart TD
+        A[Start] --> B{Decision}
+        B -- Yes --> C[Do the thing]
+        B -- No --> D[Skip it]
+    ```
+    ````
+
+    Markdown Preview converts each `mermaid` fenced block into a `<div class="mermaid">` element and runs `mermaid.min.js` to render it as an SVG inline in the preview.
+
+    ### Supported diagram types
+
+    Any diagram type supported by the bundled version of Mermaid works, including:
+
+    - Flowcharts (`flowchart` / `graph`)
+    - Sequence diagrams
+    - Class diagrams
+    - State diagrams
+    - Entity-relationship diagrams
+    - Gantt charts
+    - Pie charts
+    - Git graphs
+
+    ### Dark mode
+
+    Mermaid automatically uses the `dark` theme when your Mac is set to dark appearance, and the `default` (light) theme otherwise. The theme is detected at render time via the `prefers-color-scheme` media query, so switching your system appearance and reloading the document gives you the correct theme.
+
+    ### Example
+
+    The flowchart below shows the rendering pipeline inside Markdown Preview:
+
+    ```mermaid
+    flowchart TD
+        MD[Markdown file] --> Parse[swift-markdown]
+        Parse --> Detect{Mermaid\nfence?}
+        Detect -- yes --> Render[mermaid.min.js]
+        Detect -- no --> Web[WKWebView]
+        Render --> Web
+        Web --> Out[App / Quick Look]
+    ```
+  </Tab>
+  <Tab title="LaTeX math">
+    ## LaTeX math
+
+    Markdown Preview renders LaTeX using a bundled copy of [KaTeX](https://katex.org/). Math is processed before swift-markdown sees the document, so the LaTeX source is never accidentally mangled by the Markdown parser.
+
+    ### Inline math
+
+    Surround a formula with single dollar signs to render it inline with surrounding text. The opening `$` must be immediately followed by a non-whitespace character, and the closing `$` must be immediately preceded by one — this prevents prose like "$5 and $10" from triggering math mode.
+
+    ```markdown
+    The quadratic formula is $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
+    ```
+
+    Alternatively, use the `\(…\)` delimiter:
+
+    ```markdown
+    Euler's identity: \(e^{i\pi} + 1 = 0\)
+    ```
+
+    ### Display math
+
+    Use double dollar signs, `\[…\]`, or a fenced `math` block for display (block-level) equations:
+
+    ````markdown
+    $$\int_0^1 x^2\,dx = \frac{1}{3}$$
+    ````
+
+    ````markdown
+    \[\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}\]
+    ````
+
+    ````markdown
+    ```math
+    \mathbf{F} = m\mathbf{a}
+    ```
+    ````
+
+    All three forms produce a centred, display-mode equation.
+
+    ### Copying formulas
+
+    Markdown Preview includes the KaTeX `copy-tex` extension. When you select a rendered formula and copy it, the clipboard receives the original LaTeX source — not the rendered HTML or MathML. This makes it easy to paste formulas back into a text editor or into another tool.
+
+    ### Math in code spans and code blocks
+
+    Dollar signs inside backtick code spans or fenced code blocks are **not** treated as math delimiters. The math extractor runs before code spans are protected, but code spans are explicitly excluded before inline math is matched, so `` `$x$` `` renders as a code span containing `$x$`, never as a rendered formula.
+  </Tab>
+</Tabs>

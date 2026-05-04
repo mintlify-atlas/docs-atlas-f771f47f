@@ -1,0 +1,64 @@
+---
+title: "How Markdown Preview renders documents: the full pipeline"
+description: "Markdown Preview uses swift-markdown (cmark-gfm) and WKWebView to render CommonMark and GitHub-Flavored Markdown with heading anchors and link handling."
+---
+
+When you open a file, Markdown Preview strips YAML frontmatter and extracts math and Mermaid blocks from the source, then parses the remaining text with [swift-markdown](https://github.com/swiftlang/swift-markdown) — Apple's cmark-gfm-backed parser. The parsed document is walked by `EscapingHTMLFormatter`, a custom `MarkupWalker` that produces HTML while properly escaping text, code, and attribute values. The resulting HTML gets heading `id` attributes injected for anchor navigation, then displays in a `WKWebView` with bundled KaTeX and Mermaid scripts loaded only when the document actually contains math or diagram blocks.
+
+## Markdown standards supported
+
+Markdown Preview renders CommonMark and the GitHub-Flavored Markdown (GFM) extensions that cmark-gfm provides:
+
+| Feature | Standard |
+| --- | --- |
+| Paragraphs, headings, lists, blockquotes, thematic breaks | CommonMark |
+| Fenced code blocks | CommonMark |
+| Tables | GFM |
+| Task lists (`- [ ]` / `- [x]`) | GFM |
+| Strikethrough (`~~text~~`) | GFM |
+| Autolinks (`https://…`) | GFM |
+
+## HTML escaping
+
+`EscapingHTMLFormatter` is a custom swift-markdown `MarkupWalker` that replaces the default `HTMLFormatter`. It escapes `<`, `>`, and `&` characters in text runs, inline code, and code blocks — so stray HTML characters in body text render as literal text rather than markup.
+
+Raw HTML blocks — content that CommonMark explicitly classifies as an HTML block node — are emitted verbatim, matching the CommonMark specification. Inline HTML is similarly preserved. This matches what GitHub, Obsidian, and VS Code do: body text is safe but intentional raw HTML still works.
+
+## YAML frontmatter
+
+<Tip>
+  YAML frontmatter is stripped from the preview before rendering. The opening `---` delimiter is never converted to a setext heading, and the frontmatter keys and values never appear in the document body.
+</Tip>
+
+If your file starts with a `---` block, Markdown Preview splits it out before parsing. The frontmatter is not shown in the rendered preview; instead, it surfaces in the **Properties** tab of the Inspector panel (see below). The closing delimiter can be either `---` or `...`.
+
+## Inspector panel
+
+Click the **ⓘ** button in the toolbar to open the Inspector. It has two tabs:
+
+**Document tab** — live counts derived from the document body (frontmatter excluded):
+
+- Words, characters, and lines
+- Headings, links, and images
+- File size and last-modified date
+
+**Properties tab** — the key/value pairs parsed from YAML frontmatter. Each top-level `key: value` line becomes one row. Indented continuation lines are appended to the previous key's value. Values are shown verbatim; no YAML type coercion is applied.
+
+If the file has no frontmatter, the Properties tab shows "No YAML frontmatter".
+
+## In-document search
+
+Press **⌘F** to focus the toolbar search field. As you type, Markdown Preview highlights all matching text in yellow (`#ffd84d`) directly inside the rendered document. The current match is shown in a darker amber (`#ffbf00`).
+
+- **⌘G** — jump to the next match
+- **⌘⇧G** — jump to the previous match
+
+Clearing the search field removes all highlights immediately.
+
+## Live reloading
+
+<Note>
+  The preview updates automatically whenever you save the file in your editor — you never need to manually refresh.
+</Note>
+
+Markdown Preview watches the open file using a `DispatchSource` file-system event source (`EVTONLY`). Write and extend events trigger a debounced reload (80 ms). Because editors like VS Code and Vim use atomic rename-based saves that replace the file's inode, the watcher reopens the file descriptor after a delete or rename event so tracking continues uninterrupted.

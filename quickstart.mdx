@@ -1,81 +1,62 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
-icon: 'rocket'
+title: "Get started with Markdown Preview in under a minute"
+description: "Open your first Markdown file, explore the toolbar, use Quick Look from Finder, and search within documents — up and running in under a minute."
 ---
 
-## Get started in three steps
+Once Markdown Preview is installed, opening your first file takes seconds. This guide walks you through the essential workflow: opening a file, navigating the interface, using Quick Look from Finder, and setting the app as your default Markdown handler.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Open a Markdown file">
+    You can open a file in any of these ways:
 
-### Step 1: Set up your local environment
+    - **Drag and drop** — drag a `.md` file onto the Markdown Preview icon in the dock or Launchpad.
+    - **File menu** — open the app, then choose **File → Open** (`⌘O`) and select your file.
+    - **Double-click** — if Markdown Preview is your default handler for `.md` files, double-clicking opens it directly. If another app opens it instead, right-click the file and choose **Open With → Markdown Preview**.
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    The file opens in a scrollable preview window. Long documents have a sidebar on the left listing all headings in the document.
+  </Step>
+  <Step title="Explore the toolbar">
+    The toolbar at the top of the window gives you quick access to the most-used actions:
 
-### Step 2: Deploy your changes
+    - **Open With** — opens the file in your configured Markdown editor (VS Code, Cursor, Zed, and others). The button label updates to show the editor you've chosen, for example **Open in VS Code**.
+    - **Inspector toggle** — shows or hides the Inspector panel on the right, which displays file metadata, word and line counts, and any YAML frontmatter.
+    - **Share** — opens the share sheet. Choosing **Copy** writes the raw Markdown source to your clipboard. Mail, Messages, and Notes receive the content in the body rather than a file attachment.
+    - **Search** — click the magnifying glass or press `⌘F` to open the search field and find text in the current document.
+  </Step>
+  <Step title="Use the document outline sidebar">
+    The sidebar on the left side of the window is a table of contents built from your document's headings. Click any entry to scroll the preview to that heading. The sidebar updates as you navigate and reflects the structure of the current file.
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    Use the sidebar toggle button in the toolbar (far left) to show or hide the sidebar.
+  </Step>
+  <Step title="Preview a file with Quick Look in Finder">
+    You don't have to open Markdown Preview at all to read a `.md` file. The app installs a Quick Look extension that works system-wide:
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    1. In Finder, navigate to any `.md` file.
+    2. Select the file and press **Space**.
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    A rendered preview appears inline, including any Mermaid diagrams and LaTeX math in the document. Press **Space** again or `Esc` to dismiss it.
+  </Step>
+  <Step title="Set Markdown Preview as your default .md handler">
+    The first time you open a `.md` file, Markdown Preview offers to register itself as the default handler for Markdown files. Click **Set as Default** in the prompt to accept.
 
-### Step 3: Go live
+    If you missed the prompt or want to change the default later:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    1. Right-click any `.md` file in Finder.
+    2. Choose **Get Info**.
+    3. Under **Open with**, select **Markdown Preview** from the dropdown.
+    4. Click **Change All…** to apply it to all `.md` files.
+  </Step>
+</Steps>
 
-## Next steps
+## Keyboard shortcuts
 
-Now that you have your docs running, explore these key features:
+| Shortcut | Action |
+| --- | --- |
+| `⌘F` | Open find bar |
+| `⌘G` | Next match |
+| `⌘⇧G` | Previous match |
+| `⌘O` | Open a file |
 
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+<Tip>
+  To learn about rendering behavior — GFM tables, task lists, inline HTML — see the [Rendering](/features/rendering) page. For Mermaid diagrams and LaTeX math, see [Diagrams and math](/features/diagrams-and-math).
+</Tip>

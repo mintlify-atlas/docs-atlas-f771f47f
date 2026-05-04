@@ -1,0 +1,59 @@
+---
+title: "Markdown Preview: what it does and how to get started"
+description: "Markdown Preview is a fast, sandboxed macOS app for reading .md files. Native rendering, Mermaid diagrams, LaTeX math, and system Quick Look."
+---
+
+Markdown Preview is a native macOS app for reading `.md` files. It gives you a clean, scrollable preview with a real document outline — no Electron, no browser tab, no waiting for a web page to load. Drop a file on the dock icon and you're reading in under a second. If you use Finder daily, the included Quick Look extension means you never have to open the app at all: press Space on any `.md` file and the preview appears inline.
+
+## What Markdown Preview does
+
+Markdown Preview covers the things you actually need when reading Markdown, without getting in your way.
+
+**Native rendering** — documents are parsed by [swift-markdown](https://github.com/swiftlang/swift-markdown) (Apple's cmark-gfm-backed parser) and rendered in a `WKWebView` pipeline. CommonMark and GitHub Flavored Markdown are fully supported, including tables, task lists, strikethrough, and autolinks.
+
+**Mermaid diagrams** — fenced `mermaid` code blocks render as flowcharts, sequence diagrams, class diagrams, and more. The renderer ships inside the bundle, so diagrams appear even when you're offline.
+
+**LaTeX math** — inline math (`$x^2$`), display math (`$$\int_0^1 x\,dx$$`), and fenced ` ```math ` blocks are typeset with a bundled KaTeX. Copying a rendered formula puts the original LaTeX source on your clipboard.
+
+**Document outline** — a sidebar table of contents mirrors your headings. Click any entry to jump there instantly.
+
+**In-document search** — use the toolbar search field or press `⌘F` to find text, `⌘G` / `⌘⇧G` to move between matches.
+
+**Open With** — switch to your editor (VS Code, Cursor, Zed, Sublime, BBEdit, Nova, CotEditor, TextMate, MacVim, Xcode, TextEdit) without closing the preview. The list filters to apps that actually declare an editor role for Markdown and remembers your pick.
+
+**Share = copy the source** — the Share toolbar item feeds the raw Markdown text to the share sheet, so **Copy** writes the source to your clipboard (useful for pasting into ChatGPT or Claude), and Mail, Messages, and Notes get the content in the body instead of a file URL.
+
+**Quick Look extension** — system-wide `.md` previews from Finder, Spotlight, and Mail attachments, including Mermaid diagrams and math, without launching the app.
+
+**Inspector panel** — a toggleable side panel shows file metadata, word and line counts, and any YAML frontmatter in the document.
+
+## Requirements
+
+<Note>
+  Markdown Preview requires **macOS 15 Sequoia or later**. It runs on both Apple Silicon and Intel Macs.
+</Note>
+
+## Supported file types
+
+Markdown Preview opens files with the following extensions:
+
+`.md`, `.markdown`, `.mdown`, `.txt`, `.mkd`, `.mkdn`, `.mdwn`, `.mdtxt`, `.mdtext`, `.rmd`
+
+It also responds to the standard Markdown UTI: `net.daringfireball.markdown`.
+
+## Explore further
+
+<CardGroup cols={2}>
+  <Card title="Install Markdown Preview" icon="arrow-down-to-line" href="/installation">
+    Get the app via Homebrew or download the DMG directly.
+  </Card>
+  <Card title="Rendering" icon="file-lines" href="/features/rendering">
+    Learn how the Markdown pipeline works, including GFM support and HTML handling.
+  </Card>
+  <Card title="Diagrams and math" icon="chart-simple" href="/features/diagrams-and-math">
+    Render Mermaid diagrams and LaTeX equations in your documents.
+  </Card>
+  <Card title="Quick Look" icon="magnifying-glass" href="/features/quick-look">
+    Preview any `.md` file from Finder without opening the app.
+  </Card>
+</CardGroup>

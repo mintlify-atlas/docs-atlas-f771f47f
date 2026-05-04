@@ -1,0 +1,106 @@
+---
+title: "Release a new Markdown Preview version and roll back"
+description: "Release a new version using scripts/release.sh — handles building, signing, notarization, DMG, upload, and Sparkle appcast publishing in one command."
+---
+
+Markdown Preview releases are driven by [Amore](http://amore.computer/), a macOS release automation tool that wraps the full pipeline — Xcode archive, Developer ID signing, notarization, DMG creation, S3 upload, EdDSA signing for Sparkle, and appcast publishing — into a single command. The `scripts/release.sh` wrapper adds changelog validation, version bookkeeping, Git tagging, GitHub release creation, and a Homebrew tap bump on top of that.
+
+## Before releasing
+
+Before you run the release script, add an entry for the new version to `CHANGELOG.md`. The script validates that this entry exists and uses its content as the GitHub release notes — it will exit early if the entry is missing.
+
+The entry format is:
+
+```markdown
+## [0.0.2] – 2026-05-01
+
+Short narrative summary.
+
+- **Bullet for each change.**
+- Bug fix bullet.
+```
+
+Place the new entry at the top of the file, above all previous versions.
+
+## Running a release
+
+<Steps>
+  <Step title="Update Version.xcconfig">
+    Open `Version.xcconfig` and bump the two version fields:
+
+    ```
+    MARKETING_VERSION = 0.0.2
+    CURRENT_PROJECT_VERSION = 7
+    ```
+
+    `MARKETING_VERSION` is the user-facing version string (e.g. `0.0.2`). `CURRENT_PROJECT_VERSION` is the monotonically-increasing build number. Both the main app and the Quick Look extension inherit from this file.
+
+    You can skip this step and let the script do it by passing `--version` — see the flags table below.
+  </Step>
+  <Step title="Add a CHANGELOG.md entry">
+    Add the release notes section as described in [Before releasing](#before-releasing). The script will fail if the entry is missing or empty.
+  </Step>
+  <Step title="Run the release script">
+    From the repository root, run:
+
+    ```bash
+    ./scripts/release.sh
+    ```
+
+    Pass flags to override the version, create a beta or draft, or skip the GitHub step — see the table below for all options.
+  </Step>
+</Steps>
+
+## Release script flags
+
+| Flag | Description |
+|------|-------------|
+| *(none)* | Release using the version currently in `Version.xcconfig` |
+| `--version X.Y.Z` | Set the marketing version; auto-increments the build number |
+| `--version X.Y.Z --build N` | Set both the marketing version and build number explicitly |
+| `--beta` | Passes `--beta` to Amore and marks the GitHub release as a prerelease |
+| `--draft` | Passes `--draft` to Amore; skips the GitHub release entirely |
+| `--skip-github` | Runs the Amore release only; no Git tag, push, or GitHub release |
+
+## What the pipeline does
+
+When you run `./scripts/release.sh`, the following happens in order:
+
+1. **Validates the changelog entry.** Checks that `CHANGELOG.md` contains a `## [X.Y.Z]` section for the resolved version. Exits if it is missing.
+2. **Updates `Version.xcconfig` and commits.** If the version or build number differs from what is already in the file, it writes the new values, stages the file, and creates a commit with the message `Release X.Y.Z (N)`.
+3. **Runs the Amore pipeline.** Calls `amore release --scheme md-preview --release-notes "..."` which executes the full sequence: Xcode archive → Developer ID signing → DMG creation → notarization → EdDSA signing → S3 upload → Sparkle appcast publish.
+4. **Tags and pushes.** Creates an annotated Git tag `vX.Y.Z`, pushes it to `origin`, and creates a GitHub release with the DMG attached and the changelog entry as the release description.
+5. **Bumps the Homebrew tap.** Clones `pluk-inc/homebrew-tap`, updates `Casks/markdown-preview.rb` with the new version string and DMG `sha256`, and pushes the change so `brew upgrade --cask markdown-preview` picks up the new version automatically. This step is skipped for beta and draft releases.
+
+## Rolling back a release
+
+If a release has a critical bug, use `scripts/rollback-release.sh` to remove it from the Sparkle appcast so existing users are no longer offered the update.
+
+<Warning>
+  The `--delete` flag permanently removes the release from Amore. There is no undo. Use it only when you are certain the build should never be re-published. The default unpublish action is reversible.
+</Warning>
+
+| Command | Description |
+|---------|-------------|
+| `--latest` | Unpublish the most recent release and delete the GitHub release and tag |
+| `0.0.2` | Unpublish a specific version |
+| `0.0.2 --delete` | Permanently delete the release on Amore |
+| `0.0.2 --keep-github` | Unpublish on Amore but leave the GitHub release and tag in place |
+| `--latest --yes` | Skip the interactive confirmation prompt |
+
+Example:
+
+```bash
+./scripts/rollback-release.sh 0.0.2
+./scripts/rollback-release.sh --latest --yes
+```
+
+The default action (without `--delete`) flips `published=false` on Amore, which removes the version from the appcast feed. Existing installs of that version continue to work; users just won't be offered it as an update.
+
+<Tip>
+  To re-publish a version after a non-destructive rollback, run:
+
+  ```bash
+  amore releases update <version> -b doc.md-preview --published true
+  ```
+</Tip>

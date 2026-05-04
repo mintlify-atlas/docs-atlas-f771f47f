@@ -1,0 +1,56 @@
+---
+title: "Load local images and relative assets in Markdown Preview"
+description: "Markdown Preview loads relative images and assets via a secure sandbox permission prompt. Access is remembered across launches using a security-scoped bookmark."
+---
+
+Markdown Preview runs inside the macOS App Sandbox, which means it cannot read arbitrary files on your disk without your explicit permission. When a document references images or other assets using relative paths — for example `![diagram](images/arch.png)` — the app needs read access to the folder those files live in. A one-time prompt handles this, and the permission is stored as a security-scoped bookmark so you are not asked again the next time you open the same document.
+
+## How it works
+
+When you open a Markdown file, the app scans the document for relative local references — inline images, inline links, and reference-style link definitions that point to a path without a URL scheme. Absolute paths (starting with `/`) and URLs with a scheme (`http://`, `https://`, `data:`, and so on) are ignored.
+
+If relative local references are found and no folder access is already active for the document's parent directory, a banner appears at the top of the window. Clicking **Grant Access** in the banner opens a folder picker (the system Powerbox panel), pre-set to the document's parent folder. Once you confirm, the app:
+
+1. Creates a security-scoped bookmark for the selected folder and saves it to `UserDefaults`.
+2. Calls `startAccessingSecurityScopedResource()` to activate the sandbox extension for that folder.
+3. Serves all asset requests through a custom `md-asset://` URL scheme handled in-process by `WKURLSchemeHandler`, so the sandboxed `WKWebView` content process can display the files without needing its own file-system access.
+
+On subsequent launches, the bookmark is restored automatically — the folder picker does not appear again unless the bookmark becomes stale or the file has moved.
+
+<Note>
+The banner only appears when the document contains at least one relative local reference that is not inside a fenced code block or inline code span. Documents that reference only remote URLs or use no images at all open without any prompt.
+</Note>
+
+## Granting access
+
+<Steps>
+  <Step title="Open a file that references local assets">
+    Open a Markdown file that contains relative image or link references, such as `![screenshot](screenshots/main.png)` or `[report](../reports/q1.pdf)`.
+  </Step>
+  <Step title="Watch for the banner">
+    A banner appears below the toolbar with the name of the folder Markdown Preview needs to read. It stays visible until access is granted — clicking elsewhere does not dismiss it.
+  </Step>
+  <Step title="Click Grant Access">
+    Click the **Grant Access** button in the banner to open the folder picker.
+  </Step>
+  <Step title="Select the folder containing your assets">
+    The panel opens pre-set to the document's parent folder. If your assets are in a subfolder, you can navigate into it; if they are spread across the parent and several subfolders, select the parent so access covers everything beneath it.
+  </Step>
+  <Step title="Confirm">
+    Click **Grant Access** in the panel. The banner disappears and images load immediately in the preview.
+  </Step>
+</Steps>
+
+<Warning>
+If you move your Markdown file or its asset folder to a different location on disk, the saved bookmark no longer covers the new path. The banner reappears the next time you open the file, and you will need to grant access to the new folder.
+</Warning>
+
+## Revoking access
+
+Folder bookmarks are stored in `UserDefaults` under keys prefixed with `MarkdownPreview.folderBookmark.`. The most direct way to remove a bookmark without third-party tools is through System Settings:
+
+1. Open **System Settings** → **Privacy & Security** → **Files and Folders**.
+2. Locate **Markdown Preview** in the list and expand its entry.
+3. Toggle off the folder you want to revoke.
+
+After revoking, the next time you open a document whose assets are in that folder, the banner reappears and you can grant access again.

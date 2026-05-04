@@ -1,0 +1,77 @@
+---
+title: "Install Markdown Preview via Homebrew or DMG download"
+description: "Install Markdown Preview via Homebrew Cask or download the signed, notarized DMG directly from GitHub Releases. Requires macOS 15 or later."
+---
+
+There are two ways to install Markdown Preview: via Homebrew Cask, or by downloading the DMG directly from GitHub Releases. Both give you the same signed and notarized app. Homebrew is the recommended path because it handles upgrades automatically alongside your other casks.
+
+<Note>
+  Markdown Preview is signed and notarized by Apple. macOS will not show a security warning when you open it.
+</Note>
+
+## Install via Homebrew
+
+<Tip>
+  Homebrew is the recommended install method. Running `brew upgrade --cask markdown-preview` (or your regular `brew upgrade`) keeps the app up to date automatically, with no manual download required.
+</Tip>
+
+<Steps>
+  <Step title="Install Homebrew (if you haven't already)">
+    If you don't have Homebrew installed, follow the instructions at [brew.sh](https://brew.sh). If you already have it, skip this step.
+  </Step>
+  <Step title="Install the cask">
+    Run the following command in your terminal:
+
+    ```bash
+    brew install --cask pluk-inc/tap/markdown-preview
+    ```
+
+    Homebrew will tap the `pluk-inc/tap` repository, download the latest signed DMG, and install the app into your `/Applications` folder.
+  </Step>
+  <Step title="Open Markdown Preview">
+    Launch Markdown Preview from Launchpad or Spotlight, or run:
+
+    ```bash
+    open -a "Markdown Preview"
+    ```
+  </Step>
+</Steps>
+
+## Install via DMG
+
+<Steps>
+  <Step title="Download the DMG">
+    Go to the [GitHub Releases page](https://github.com/pluk-inc/md-preview/releases) and download the latest `Markdown-Preview.dmg`.
+  </Step>
+  <Step title="Open the DMG">
+    Double-click the downloaded `.dmg` file to mount it.
+  </Step>
+  <Step title="Move the app to Applications">
+    Drag **Markdown Preview.app** into your **Applications** folder.
+  </Step>
+  <Step title="Eject and open">
+    Eject the disk image, then launch Markdown Preview from your Applications folder or Spotlight.
+  </Step>
+</Steps>
+
+## Auto-updates
+
+Markdown Preview uses the [Sparkle](https://sparkle-project.org) framework to check for updates automatically. When a new version is available, you'll see a prompt in the app offering to download and install it. You can also check for updates manually from the menu bar.
+
+If you installed via Homebrew, you can update with your usual upgrade command:
+
+```bash
+brew upgrade --cask markdown-preview
+```
+
+## Uninstalling
+
+**Via Homebrew:**
+
+```bash
+brew uninstall --cask markdown-preview
+```
+
+**Manually:**
+
+Drag **Markdown Preview.app** from your Applications folder to the Trash, then empty the Trash.
